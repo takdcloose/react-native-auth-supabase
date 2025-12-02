@@ -1,37 +1,54 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import HomeScreen from "@/src/screens/HomeScreen";
+import LoginScreen from "@/src/screens/LoginScreen";
 import DashboardScreen from "@/src/screens/DashboardScreen";
 import { createStaticNavigation } from "@react-navigation/native";
-import { Button, ButtonText } from "@/components/ui/button";
+import { useAuth } from "@/src/provider/AuthProvider";
+import { View, ActivityIndicator } from "react-native";
 
-const Stack = createNativeStackNavigator({
+// 認証済み用のナビゲーター
+const AuthenticatedStack = createNativeStackNavigator({
     screenOptions: {
         headerStyle: { backgroundColor: 'skyblue' },
         headerTitleAlign: 'center',
     },
-    initialRouteName: "Home",
+    initialRouteName: "Dashboard",
     screens: {
-        Home: {
-            screen: HomeScreen,
-            options: {
-                title: 'My Home',
-                headerRight: () => (
-                    <Button onPress={() => alert('This is a button!')}>
-                        <ButtonText>Info</ButtonText>
-                    </Button>),
-            },
-        },
         Dashboard: {
             screen: DashboardScreen,
-            initialParams: { itemId: 1, otherParam: 'test' },
         },
     },
 });
 
-const Navigations = createStaticNavigation(Stack);
+// 未認証用のナビゲーター
+const UnauthenticatedStack = createNativeStackNavigator({
+    screenOptions: {
+        headerStyle: { backgroundColor: 'skyblue' },
+        headerTitleAlign: 'center',
+    },
+    initialRouteName: "Login",
+    screens: {
+        Login: {
+            screen: LoginScreen,
+            options: {
+                title: 'Login',
+            },
+        },
+    },
+});
+
+const AuthenticatedNavigations = createStaticNavigation(AuthenticatedStack);
+const UnauthenticatedNavigations = createStaticNavigation(UnauthenticatedStack);
 
 export default function Navigation() {
-    return (
-        <Navigations />
-    );
+    const { session, loading } = useAuth();
+
+    if (loading) {
+        return (
+            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                <ActivityIndicator size="large" />
+            </View>
+        );
+    }
+
+    return session ? <AuthenticatedNavigations /> : <UnauthenticatedNavigations />;
 }
