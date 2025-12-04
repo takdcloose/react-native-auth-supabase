@@ -3,14 +3,18 @@ import { Button, ButtonText } from '@/components/ui/button';
 import { useAuth } from '@/src/provider/AuthProvider';
 
 export default function DashboardScreen() {
-    const { signOut } = useAuth();
+    const { session, signOut } = useAuth();
 
     return (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-            <Text>Dashboard Screen</Text>
-            <Text>ログイン済みです</Text>
+            {session?.user && (
+                <>
+                    <Text>Email: {session.user.email}</Text>
+                    <Text>User ID: {session.user.id}</Text>
+                </>
+            )}
             <Button onPress={signOut}>
-                <ButtonText>ログアウト</ButtonText>
+                <ButtonText>Logout</ButtonText>
             </Button>
         </View>
     );

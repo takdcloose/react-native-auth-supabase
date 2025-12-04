@@ -1,11 +1,11 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import LoginScreen from "@/src/screens/LoginScreen";
+import SignUpScreen from "@/src/screens/SignUpScreen";
 import DashboardScreen from "@/src/screens/DashboardScreen";
 import { createStaticNavigation } from "@react-navigation/native";
 import { useAuth } from "@/src/provider/AuthProvider";
 import { View, ActivityIndicator } from "react-native";
 
-// 認証済み用のナビゲーター
 const AuthenticatedStack = createNativeStackNavigator({
     screenOptions: {
         headerStyle: { backgroundColor: 'skyblue' },
@@ -19,7 +19,6 @@ const AuthenticatedStack = createNativeStackNavigator({
     },
 });
 
-// 未認証用のナビゲーター
 const UnauthenticatedStack = createNativeStackNavigator({
     screenOptions: {
         headerStyle: { backgroundColor: 'skyblue' },
@@ -33,6 +32,12 @@ const UnauthenticatedStack = createNativeStackNavigator({
                 title: 'Login',
             },
         },
+        SignUp: {
+            screen: SignUpScreen,
+            options: {
+                title: 'Sign Up',
+            }
+        }
     },
 });
 
